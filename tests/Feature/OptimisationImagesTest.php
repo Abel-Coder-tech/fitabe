@@ -30,6 +30,23 @@ class OptimisationImagesTest extends TestCase
         );
     }
 
+    public function test_le_budget_limite_les_generations_par_requete(): void
+    {
+        Storage::fake('public');
+        config(['images.budget_generation' => 1]);
+
+        Storage::disk('public')->put('logos/a.jpg', file_get_contents(public_path('images/logo.png')));
+        Storage::disk('public')->put('logos/b.jpg', file_get_contents(public_path('images/logo.png')));
+
+        $premiere = OptimiseurImage::urlStockage('logos/a.jpg', 'logo');
+        $seconde = OptimiseurImage::urlStockage('logos/b.jpg', 'logo');
+
+        $this->assertStringContainsString('/storage/logos/optimises/a-400.webp', $premiere);
+        $this->assertStringContainsString('/storage/logos/b.jpg', $seconde);
+        $this->assertTrue(Storage::disk('public')->exists('logos/optimises/a-400.webp'));
+        $this->assertFalse(Storage::disk('public')->exists('logos/optimises/b-400.webp'));
+    }
+
     public function test_le_logo_d_un_partenaire_utilise_la_variante_optimisee(): void
     {
         Storage::fake('public');

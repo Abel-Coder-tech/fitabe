@@ -50,6 +50,16 @@ class OptimiseurImage
      */
     private static array $echecs = [];
 
+    /**
+     * Nombre de variantes encore autorisées pour la requête courante.
+     *
+     * Sur une page qui affiche des dizaines d'images (galerie), générer toutes
+     * les variantes pendant le rendu peut dépasser le temps maximal d'un
+     * script PHP. On limite donc le travail par requête : les variantes
+     * restantes sont créées lors des visites suivantes ou par la commande.
+     */
+    private static ?int $budget = null;
+
     public static function profil(string $nom): array
     {
         if (! isset(self::PROFILS[$nom])) {
@@ -96,7 +106,7 @@ class OptimiseurImage
 
         // Filet de sécurité : la première requête génère la variante, les
         // suivantes sont servies directement depuis le fichier statique.
-        if (config('images.generation_a_la_volee', true) && self::genererVarianteStockage($chemin, $profil)) {
+        if (config('images.generation_a_la_volee', true) && self::autoriserGeneration() && self::genererVarianteStockage($chemin, $profil)) {
             return $disque->url($variante);
         }
 
@@ -123,11 +133,37 @@ class OptimiseurImage
             return asset($variante);
         }
 
-        if (config('images.generation_publique_a_la_volee', false) && self::generer($chemin, $variante, $profil)) {
+        if (config('images.generation_publique_a_la_volee', false) && self::autoriserGeneration() && self::generer(public_path($chemin), public_path($variante), $profil)) {
             return asset($variante);
         }
 
         return asset($chemin);
+    }
+
+    /**
+     * Réinitialise le budget de génération (tests et processus longs).
+     */
+    public static function reinitialiserBudget(): void
+    {
+        self::$budget = null;
+    }
+
+    /**
+     * Indique s'il reste du budget de génération pour cette requête.
+     */
+    private static function autoriserGeneration(): bool
+    {
+        if (self::$budget === null) {
+            self::$budget = (int) config('images.budget_generation', 6);
+        }
+
+        if (self::$budget <= 0) {
+            return false;
+        }
+
+        self::$budget--;
+
+        return true;
     }
 
     /**

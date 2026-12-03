@@ -21,4 +21,18 @@ return [
 
     'generation_publique_a_la_volee' => env('IMAGES_GENERATION_PUBLIQUE_A_LA_VOLEE', false),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Budget de génération par requête
+    |--------------------------------------------------------------------------
+    |
+    | Les pages qui affichent beaucoup d'images (galerie) ne génèrent que
+    | quelques variantes à la fois, afin de ne pas dépasser le temps maximal
+    | d'exécution d'un script PHP. Le reste est traité aux visites suivantes
+    | ou par la commande `images:optimiser`.
+    |
+    */
+
+    'budget_generation' => env('IMAGES_BUDGET_GENERATION', 6),
+
 ];
