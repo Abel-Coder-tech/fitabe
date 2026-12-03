@@ -184,7 +184,7 @@
 
             {{-- En-tête --}}
             <div class="login-header">
-                <img src="{{ asset('images/logo.png') }}"
+                <img src="{{ image_optimisee('images/logo.png', 'brand') }}"
                      alt="FITAB"
                      onerror="this.style.display='none'">
               

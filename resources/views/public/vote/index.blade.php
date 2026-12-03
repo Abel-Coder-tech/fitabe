@@ -10,7 +10,7 @@
     $description = $candidatPartage
         ? "Soutenez {$nomPartage} en catégorie {$candidatPartage->categorie} au Festival International des Talents Artistiques du Bénin. 1 ovation = {$site['prix_ovation']} {$site['devise']}"
         : 'Soutenez vos artistes préférés au FITAB. Théâtre, Danse, Musique, Percussion et Art visuel.';
-    $ogImage = $candidatPartage?->photo ? url('storage/' . $candidatPartage->photo) : asset('images/hero.jpg');
+    $ogImage = $candidatPartage?->photo ? url('storage/' . $candidatPartage->photo) : image_optimisee('images/hero.jpg', 'hero');
 @endphp
 
 @section('description', $description)
@@ -222,7 +222,7 @@
         overflow: hidden;
         width: 100%;
         padding: 5rem 0;
-        background: linear-gradient(135deg, rgba(62,30,5,0.88) 0%, rgba(62,30,5,0.65) 50%, rgba(62,30,5,0.4) 100%), url('{{ asset('images/hero.jpg') }}') no-repeat center center;
+        background: linear-gradient(135deg, rgba(62,30,5,0.88) 0%, rgba(62,30,5,0.65) 50%, rgba(62,30,5,0.4) 100%), url('{{ image_optimisee('images/hero.jpg', 'hero') }}') no-repeat center center;
         background-size: cover;
     }
     .hero-vote h1 {

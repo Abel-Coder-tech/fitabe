@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Candidats;
 use App\Models\PlacesCategorie;
+use App\Support\OptimiseurImage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -55,20 +56,20 @@ class CandidatController extends Controller
             'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:512',
             'biographie' => 'nullable|string|max:500',
         ],
-        [
-            'nom.required' => 'Le nom est obligatoire.',
-            'nom.max' => 'Le nom ne doit pas dépasser 150 caractères.',
-            'nom_scene.max' => 'Le nom de scène ne doit pas dépasser 150 caractères.',
-            'categorie.required' => 'La catégorie est requise.',
-            'categorie.in' => 'La catégorie sélectionnée est invalide.',
-            'numero_scene.integer' => 'Le numéro de scène doit être un entier.',
-            'photo.image' => 'Le fichier doit être une image.',
-            'photo.mimes' => 'Le fichier doit être au format jpeg, png, jpg ou gif.',
-            'photo.required' => 'La photo est obligatoire.',
-            'photo.max' => 'La taille maximal de l\'image ne doit pas dépasser 0,5 Mo.',
-            'biographie.string' => 'La biographie doit être une chaîne de caractères.',
-            'biographie.max' => 'La biographie ne doit pas dépasser 500 caractères.',
-        ]);
+            [
+                'nom.required' => 'Le nom est obligatoire.',
+                'nom.max' => 'Le nom ne doit pas dépasser 150 caractères.',
+                'nom_scene.max' => 'Le nom de scène ne doit pas dépasser 150 caractères.',
+                'categorie.required' => 'La catégorie est requise.',
+                'categorie.in' => 'La catégorie sélectionnée est invalide.',
+                'numero_scene.integer' => 'Le numéro de scène doit être un entier.',
+                'photo.image' => 'Le fichier doit être une image.',
+                'photo.mimes' => 'Le fichier doit être au format jpeg, png, jpg ou gif.',
+                'photo.required' => 'La photo est obligatoire.',
+                'photo.max' => 'La taille maximal de l\'image ne doit pas dépasser 0,5 Mo.',
+                'biographie.string' => 'La biographie doit être une chaîne de caractères.',
+                'biographie.max' => 'La biographie ne doit pas dépasser 500 caractères.',
+            ]);
 
         $categorie = $validated['categorie'];
         $places = PlacesCategorie::pour($categorie);
@@ -94,7 +95,7 @@ class CandidatController extends Controller
         }
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = $request->file('photo')->store('photos', 'public');
+            $validated['photo'] = OptimiseurImage::enregistrerUpload($request->file('photo'), 'photos', 'candidat');
         }
 
         Candidats::create($validated);
@@ -135,19 +136,19 @@ class CandidatController extends Controller
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:512',
             'biographie' => 'nullable|string|max:500',
         ],
-        [
-            'nom.required' => 'Le nom est obligatoire.',
-            'nom.max' => 'Le nom ne doit pas dépasser 150 caractères.',
-            'nom_scene.max' => 'Le nom de scène ne doit pas dépasser 150 caractères.',
-            'categorie.required' => 'La catégorie est requise.',
-            'categorie.in' => 'La catégorie sélectionnée est invalide.',
-            'numero_scene.integer' => 'Le numéro de scène doit être un entier.',
-            'photo.image' => 'Le fichier doit être une image.',
-            'photo.mimes' => 'Le fichier doit être au format jpeg, png, jpg ou gif.',
-            'photo.max' => 'La taille maximal de l\'image ne doit pas dépasser 0,5 Mo.',
-            'biographie.string' => 'La biographie doit être une chaîne de caractères.',
-            'biographie.max' => 'La biographie ne doit pas dépasser 500 caractères.',
-        ]);
+            [
+                'nom.required' => 'Le nom est obligatoire.',
+                'nom.max' => 'Le nom ne doit pas dépasser 150 caractères.',
+                'nom_scene.max' => 'Le nom de scène ne doit pas dépasser 150 caractères.',
+                'categorie.required' => 'La catégorie est requise.',
+                'categorie.in' => 'La catégorie sélectionnée est invalide.',
+                'numero_scene.integer' => 'Le numéro de scène doit être un entier.',
+                'photo.image' => 'Le fichier doit être une image.',
+                'photo.mimes' => 'Le fichier doit être au format jpeg, png, jpg ou gif.',
+                'photo.max' => 'La taille maximal de l\'image ne doit pas dépasser 0,5 Mo.',
+                'biographie.string' => 'La biographie doit être une chaîne de caractères.',
+                'biographie.max' => 'La biographie ne doit pas dépasser 500 caractères.',
+            ]);
 
         $categorie = $validated['categorie'];
         $places = PlacesCategorie::pour($categorie);
@@ -173,7 +174,7 @@ class CandidatController extends Controller
         }
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = $request->file('photo')->store('photos', 'public');
+            $validated['photo'] = OptimiseurImage::enregistrerUpload($request->file('photo'), 'photos', 'candidat');
         }
 
         $candidat->update($validated);
@@ -186,6 +187,7 @@ class CandidatController extends Controller
         $this->authorize('delete', $candidat);
 
         $candidat->forceDelete();
+
         return to_route('admin.candidats.index')->with('success', 'Candidat supprimé avec succès.');
     }
 

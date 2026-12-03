@@ -19,7 +19,7 @@
             "addressCountry": "BJ"
         }
     },
-    "image": "{{ asset('images/hero.jpg') }}",
+    "image": "{{ image_optimisee('images/hero.jpg', 'hero') }}",
     "organizer": {
         "@type": "Organization",
         "name": "FITAB",
@@ -31,7 +31,7 @@
 
 @section('content')
 <div class="hero-section position-relative d-flex align-items-center"
-     style="background: linear-gradient(135deg, rgba(62,30,5,0.92) 0%, rgba(62,30,5,0.7) 50%, rgba(62,30,5,0.4) 100%), url('{{ asset('images/hero.jpg') }}') no-repeat center center; background-size: cover; min-height: calc(100vh - 64px);">
+     style="background: linear-gradient(135deg, rgba(62,30,5,0.92) 0%, rgba(62,30,5,0.7) 50%, rgba(62,30,5,0.4) 100%), url('{{ image_optimisee('images/hero.jpg', 'hero') }}') no-repeat center center; background-size: cover; min-height: calc(100vh - 64px);">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-8 text-center text-lg-start">
@@ -404,6 +404,13 @@ margin-right: 0;
     align-items: center;
     justify-content: center;
 }
+.carousel-slide img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .carousel-overlay {
     position: absolute;
     inset: 0;
@@ -530,7 +537,12 @@ margin-right: 0;
                     <div class="carousel-viewport" id="presentationCarousel">
                         <div class="carousel-track">
                             @foreach ($slides as $i => $slide)
-                            <div class="carousel-slide{{ $i === 0 ? ' active' : '' }}" style="background-image: url('{{ asset('images/categories/'.$slide['img'].'.jpeg') }}');">
+                            <div class="carousel-slide{{ $i === 0 ? ' active' : '' }}">
+                                <img src="{{ image_optimisee('images/categories/'.$slide['img'].'.jpeg', 'categorie') }}"
+                                     alt="{{ $slide['label'] }}"
+                                     loading="{{ $i === 0 ? 'eager' : 'lazy' }}"
+                                     decoding="async"
+                                     @if($i === 0) fetchpriority="high" @endif>
                                 <div class="carousel-overlay"></div>
                                 <div class="carousel-label">{{ $slide['label'] }}</div>
                             </div>
@@ -596,7 +608,7 @@ margin-right: 0;
         <div class="row align-items-center g-5 mb-5">
             <div class="col-lg-6 text-center text-lg-end">
                 <div class="position-relative d-inline-block" style="max-width: 500px;">
-                    <img src="{{ asset('images/promoteurs/promoteur1.png') }}" alt="MISTER OKEKE" loading="lazy" width="500" height="500"
+                    <img src="{{ image_optimisee('images/promoteurs/promoteur1.png', 'promoteur') }}" alt="MISTER OKEKE" loading="lazy" decoding="async" width="700" height="923"
                          class="w-100" style="border-radius: 12px; border: 2px solid #c9a96e; display: block;">
 <div class="position-absolute" style="bottom: 12px; right: 12px; background: #3E1E05; border-radius: 8px; padding: 8px 16px; text-align: center;">
                         <div style="color: #E3D5AD; font-size: 0.75rem; line-height: 1.2;">Cofondateur</div>
@@ -631,7 +643,7 @@ margin-right: 0;
         <div class="row align-items-center g-5">
             <div class="col-lg-6 order-lg-2 text-center text-lg-start">
                 <div class="position-relative d-inline-block" style="max-width: 500px;">
-                    <img src="{{ asset('images/promoteurs/promoteur2.png') }}" alt="EYISSE SOBUR BABATUNDE" loading="lazy" width="500" height="500"
+                    <img src="{{ image_optimisee('images/promoteurs/promoteur2.png', 'promoteur') }}" alt="EYISSE SOBUR BABATUNDE" loading="lazy" decoding="async" width="650" height="893"
                          class="w-100" style="border-radius: 12px; border: 2px solid #c9a96e; display: block;">
                     <div class="position-absolute" style="bottom: 12px; right: 12px; background: #3E1E05; border-radius: 8px; padding: 8px 16px; text-align: center;">
                         <div style="color: #E3D5AD; font-size: 0.75rem; line-height: 1.2;">Cofondateur</div>

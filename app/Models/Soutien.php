@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\OptimiseurImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -16,7 +17,7 @@ class Soutien extends Model
 
     public function getPhotoUrlAttribute(): string
     {
-        return $this->photo ? asset('storage/' . $this->photo) : '';
+        return $this->photo ? OptimiseurImage::urlStockage($this->photo, 'soutien') : '';
     }
 
     public function scopeOrdered(Builder $query): Builder

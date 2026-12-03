@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Partenaires;
+use App\Support\OptimiseurImage;
 use Illuminate\Http\Request;
 
 class PartenaireController extends Controller
@@ -12,6 +13,7 @@ class PartenaireController extends Controller
     public function index()
     {
         $partenaires = Partenaires::latest()->paginate(request()->integer('per_page', 10));
+
         return view('admin.partenaires.index', compact('partenaires'));
     }
 
@@ -41,7 +43,7 @@ class PartenaireController extends Controller
         ], $messages);
 
         if ($request->hasFile('logo')) {
-            $validated['logo'] = $request->file('logo')->store('logos', 'public');
+            $validated['logo'] = OptimiseurImage::enregistrerUpload($request->file('logo'), 'logos', 'logo');
         }
 
         Partenaires::create($validated);
@@ -81,7 +83,7 @@ class PartenaireController extends Controller
         ], $messages);
 
         if ($request->hasFile('logo')) {
-            $validated['logo'] = $request->file('logo')->store('logos', 'public');
+            $validated['logo'] = OptimiseurImage::enregistrerUpload($request->file('logo'), 'logos', 'logo');
         }
 
         $partenaire->update($validated);
@@ -93,6 +95,7 @@ class PartenaireController extends Controller
     public function destroy(Partenaires $partenaire)
     {
         $partenaire->forceDelete();
+
         return to_route('admin.partenaires.index')->with('success', 'Partenaire supprimé avec succès.');
     }
 }

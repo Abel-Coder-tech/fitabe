@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Medias;
+use App\Support\OptimiseurImage;
 use Illuminate\Http\Request;
 
 class MediaController extends Controller
@@ -49,7 +50,7 @@ class MediaController extends Controller
 
         if ($request->type === 'photo') {
             $request->validate(['fichier' => 'required|file|mimes:jpeg,png,jpg,gif,webp|max:1024'], ['fichier.required' => 'Le fichier photo est requis.']);
-            $validated['url'] = $request->file('fichier')->store('medias', 'public');
+            $validated['url'] = OptimiseurImage::enregistrerUpload($request->file('fichier'), 'medias', 'media');
             $validated['lien_youtube'] = null;
         } else {
             $request->validate(['lien_youtube' => 'required|url|max:255'], [
@@ -101,7 +102,7 @@ class MediaController extends Controller
 
         if ($request->type === 'photo') {
             if ($request->hasFile('fichier')) {
-                $validated['url'] = $request->file('fichier')->store('medias', 'public');
+                $validated['url'] = OptimiseurImage::enregistrerUpload($request->file('fichier'), 'medias', 'media');
             }
             $validated['lien_youtube'] = null;
         } else {
@@ -119,6 +120,7 @@ class MediaController extends Controller
     public function destroy(Medias $media)
     {
         $media->forceDelete();
+
         return to_route('admin.medias.index')->with('success', 'Média supprimé avec succès.');
     }
 }

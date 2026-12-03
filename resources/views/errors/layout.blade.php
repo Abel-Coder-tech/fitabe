@@ -53,7 +53,7 @@
         <div class="flex-center position-ref full-height">
             <div class="content text-center px-3">
                 <div class="mb-3">
-                    <img src="{{ asset('images/logo.png') }}" alt="FITAB" height="50"
+                    <img src="{{ image_optimisee('images/logo.png', 'brand') }}" alt="FITAB" height="50"
                          onerror="this.style.display='none'"
                          style="background: rgba(62,30,5,0.95); border-radius: 8px; padding: 10px;">
                 </div>

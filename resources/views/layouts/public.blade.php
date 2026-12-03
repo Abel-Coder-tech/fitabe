@@ -18,6 +18,7 @@
     <meta name="twitter:image" content="@yield('og_image', asset('images/hero.jpg'))">
     @stack('meta')
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="preload" as="image" href="{{ image_optimisee('images/hero.jpg', 'hero') }}" fetchpriority="high">
     <script type="application/ld+json">
     {
         "@@context": "https://schema.org",
@@ -25,7 +26,7 @@
         "name": "FITAB",
         "alternateName": "Festival International des Talents Artistiques du Bénin",
         "url": "{{ url('/') }}",
-        "logo": "{{ asset('images/logo.png') }}",
+        "logo": "{{ image_optimisee('images/logo.png', 'brand') }}",
         "sameAs": {!! json_encode(array_values(array_filter([$site['social_facebook'], $site['social_instagram'], $site['social_youtube'], $site['social_tiktok']])), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
     }
     </script>
@@ -227,7 +228,7 @@
             <div class="header-inner">
 
                 <a class="brand-logo" href="{{ route('home') }}">
-                    <img src="{{ asset('images/logo.png') }}" alt="{{ $site['edition_nom'] }}"
+                    <img src="{{ image_optimisee('images/logo.png', 'brand') }}" alt="{{ $site['edition_nom'] }}"
                          onerror="this.style.display='none'">
                 </a>
 
@@ -303,7 +304,7 @@
                 {{-- À propos --}}
                 <div class="col-12 col-lg-4">
                     <div class="d-flex align-items-center gap-2 mb-3 brand">
-                        <img src="{{ asset('images/logo.png') }}" alt="{{ $site['edition_nom'] }}" height="80"
+                        <img src="{{ image_optimisee('images/logo.png', 'brand') }}" alt="{{ $site['edition_nom'] }}" height="80"
                              onerror="this.style.display='none'">
                     </div>
                     <p class="small lh-lg" style="color: rgba(227,213,173,0.65);">

@@ -20,7 +20,7 @@
 
 {{-- ==================== HERO ==================== --}}
 <section class="d-flex align-items-center justify-content-center"
-         style="min-height: 220px; background: linear-gradient(135deg, rgba(62,30,5,0.88) 0%, rgba(62,30,5,0.65) 50%, rgba(62,30,5,0.4) 100%), url('{{ asset('images/hero.jpg') }}') no-repeat center center; background-size: cover;">
+         style="min-height: 220px; background: linear-gradient(135deg, rgba(62,30,5,0.88) 0%, rgba(62,30,5,0.65) 50%, rgba(62,30,5,0.4) 100%), url('{{ image_optimisee('images/hero.jpg', 'hero') }}') no-repeat center center; background-size: cover;">
     <div class="container text-center">
         <h1 class="fw-bold display-6 mb-2" style="color: #E3D5AD;">Médiathèque</h1>
         <p class="mb-0" style="color: rgba(227,213,173,0.8); max-width: 500px; margin: 0 auto;">Explorez les photos et vidéos du Festival International des Talents Artistiques du Bénin.</p>

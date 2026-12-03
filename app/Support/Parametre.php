@@ -2,13 +2,18 @@
 
 namespace App\Support;
 
+use App\Models\Parametres;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Once;
 
 class Parametre
 {
     public static function get(string $cle, string $defaut = ''): string
     {
         $params = self::all();
+
         return $params[$cle] ?? $defaut;
     }
 
@@ -19,20 +24,29 @@ class Parametre
 
     public static function all(): array
     {
-        // Table absente (installation en cours, tests, premier boot avant migration) :
-        // on renvoie [] sans cacher le résultat pour ne pas figer un état vide.
-        if (!\Illuminate\Support\Facades\Schema::hasTable((new \App\Models\Parametres)->getTable())) {
-            return [];
-        }
+        // Une seule vérification de schéma et une seule lecture du cache par
+        // requête : les pages publiques appellent get() une dizaine de fois.
+        return once(function () {
+            // Table absente (installation en cours, tests, premier boot avant migration) :
+            // on renvoie [] sans cacher le résultat pour ne pas figer un état vide.
+            try {
+                if (! Schema::hasTable((new Parametres)->getTable())) {
+                    return [];
+                }
+            } catch (\Throwable) {
+                return [];
+            }
 
-        return Cache::remember('parametres', 3600, function () {
-            return \App\Models\Parametres::pluck('valeur', 'cle')->toArray();
+            return Cache::remember('parametres', 3600, function () {
+                return Parametres::pluck('valeur', 'cle')->toArray();
+            });
         });
     }
 
     public static function flush(): void
     {
         Cache::forget('parametres');
+        Once::flush();
     }
 
     // Détermine le mode de vote : clôture manuelle prioritaire, sinon
@@ -40,37 +54,37 @@ class Parametre
     public static function voteMode(): string
     {
         return once(function () {
-        $statut = self::get('statut_vote');
-        [$debutReel, $finReelle] = static::fenetreEffective();
+            $statut = self::get('statut_vote');
+            [$debutReel, $finReelle] = static::fenetreEffective();
 
-        if (!$debutReel || !$finReelle) {
-            return in_array($statut, ['active', 'cloture', 'off'], true) ? $statut : 'off';
-        }
+            if (! $debutReel || ! $finReelle) {
+                return in_array($statut, ['active', 'cloture', 'off'], true) ? $statut : 'off';
+            }
 
-        $now = \Carbon\Carbon::now();
+            $now = Carbon::now();
 
-        // Clôture manuelle prioritaire (le bouton « Clôturer » gagne jusqu'à relance)
-        if ($statut === 'cloture') {
-            return 'cloture';
-        }
-        if ($statut === 'off') {
-            return 'off';
-        }
+            // Clôture manuelle prioritaire (le bouton « Clôturer » gagne jusqu'à relance)
+            if ($statut === 'cloture') {
+                return 'cloture';
+            }
+            if ($statut === 'off') {
+                return 'off';
+            }
 
-        // Démarrage manuel : reste actif, mais s'arrête tout seul à la fin effective
-        if ($statut === 'active') {
-            return $now->gte(\Carbon\Carbon::parse($finReelle)) ? 'cloture' : 'active';
-        }
+            // Démarrage manuel : reste actif, mais s'arrête tout seul à la fin effective
+            if ($statut === 'active') {
+                return $now->gte(Carbon::parse($finReelle)) ? 'cloture' : 'active';
+            }
 
-        // Mode automatique (aucune action manuelle) : ouverture à l'heure prévue, arrêt à la fin
-        if ($now->lt(\Carbon\Carbon::parse($debutReel))) {
-            return 'off';
-        }
-        if ($now->gte(\Carbon\Carbon::parse($finReelle))) {
-            return 'cloture';
-        }
+            // Mode automatique (aucune action manuelle) : ouverture à l'heure prévue, arrêt à la fin
+            if ($now->lt(Carbon::parse($debutReel))) {
+                return 'off';
+            }
+            if ($now->gte(Carbon::parse($finReelle))) {
+                return 'cloture';
+            }
 
-        return 'active';
+            return 'active';
         });
     }
 
@@ -82,16 +96,16 @@ class Parametre
         $debut = self::get('date_debut_vote');
         $fin = self::get('date_fin_vote');
 
-        if (!$debut || !$fin) {
+        if (! $debut || ! $fin) {
             return [null, null];
         }
 
-        $debutPlanne = \Carbon\Carbon::parse($debut);
-        $finPlannee = \Carbon\Carbon::parse($fin);
+        $debutPlanne = Carbon::parse($debut);
+        $finPlannee = Carbon::parse($fin);
         $debutManuel = self::get('debut_effectif');
 
         if ($debutManuel) {
-            $debutReel = \Carbon\Carbon::parse($debutManuel);
+            $debutReel = Carbon::parse($debutManuel);
             $duree = max(0, $debutPlanne->diffInSeconds($finPlannee));
             $finReelle = $debutReel->copy()->addSeconds($duree);
 

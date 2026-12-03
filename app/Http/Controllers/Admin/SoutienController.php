@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Soutien;
+use App\Support\OptimiseurImage;
 use Illuminate\Http\Request;
 
 class SoutienController extends Controller
@@ -11,6 +12,7 @@ class SoutienController extends Controller
     public function index()
     {
         $soutiens = Soutien::latest()->paginate(request()->integer('per_page', 10));
+
         return view('admin.soutiens.index', compact('soutiens'));
     }
 
@@ -34,7 +36,7 @@ class SoutienController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = $request->file('photo')->store('soutiens', 'public');
+            $validated['photo'] = OptimiseurImage::enregistrerUpload($request->file('photo'), 'soutiens', 'soutien');
         }
 
         Soutien::create($validated);
@@ -66,7 +68,7 @@ class SoutienController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = $request->file('photo')->store('soutiens', 'public');
+            $validated['photo'] = OptimiseurImage::enregistrerUpload($request->file('photo'), 'soutiens', 'soutien');
         }
 
         $soutien->update($validated);
@@ -77,6 +79,7 @@ class SoutienController extends Controller
     public function destroy(Soutien $soutien)
     {
         $soutien->forceDelete();
+
         return to_route('admin.soutiens.index')->with('success', 'Soutien supprimé avec succès.');
     }
 }

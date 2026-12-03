@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Support\OptimiseurImage;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 class Resultat extends Model
 {
@@ -25,7 +26,7 @@ class Resultat extends Model
     // Accesseur : URL complète de la photo du candidat
     public function getCandidatPhotoUrlAttribute(): string
     {
-        return $this->candidat_photo ? asset('storage/' . $this->candidat_photo) : '';
+        return $this->candidat_photo ? OptimiseurImage::urlStockage($this->candidat_photo, 'candidat') : '';
     }
 
     // Accesseur : libellé du prix (1er, 2ème, 3ème...)
@@ -35,7 +36,7 @@ class Resultat extends Model
             1 => '1er Prix',
             2 => '2ème Prix',
             3 => '3ème Prix',
-            default => $this->prix . 'ème Prix',
+            default => $this->prix.'ème Prix',
         };
     }
 
@@ -45,6 +46,7 @@ class Resultat extends Model
         if ($valeur === null || $valeur === '') {
             return '-';
         }
+
         return rtrim(rtrim(number_format((float) $valeur, 2, '.', ''), '0'), '.');
     }
 

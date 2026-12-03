@@ -238,7 +238,7 @@
     <nav class="d-flex flex-column text-white shadow-sm admin-sidebar" id="adminSidebar">
         {{-- Logo --}}
         <div class="d-flex align-items-center gap-2 px-4 pt-4 pb-3">
-            <img src="{{ asset('images/logo.png') }}" alt="FITAB" height="38"
+            <img src="{{ image_optimisee('images/logo.png', 'brand') }}" alt="FITAB" height="38"
                  onerror="this.style.display='none'">
             <div>
                 <div class="fw-bold" style="font-size: 1.05rem;">{{ config('app.name', 'FITAB') }}</div>

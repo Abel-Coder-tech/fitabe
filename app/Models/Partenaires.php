@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\OptimiseurImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -26,7 +27,7 @@ class Partenaires extends Model
     // Accesseur : URL complète du logo
     public function getLogoUrlAttribute(): string
     {
-        return $this->logo ? asset('storage/' . $this->logo) : '';
+        return $this->logo ? OptimiseurImage::urlStockage($this->logo, 'logo') : '';
     }
 
     // Scope : trié par ordre d'affichage

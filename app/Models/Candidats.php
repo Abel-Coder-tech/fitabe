@@ -2,17 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Support\OptimiseurImage;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Candidats extends Model
 {
     protected $table = 'candidates';
 
-    Use HasFactory;
+    use HasFactory;
 
     public const CATEGORIES = [
         'théâtre',
@@ -32,7 +32,7 @@ class Candidats extends Model
         'stylisme/modélisme' => '#B8860B',
     ];
 
-    Protected $fillable = [
+    protected $fillable = [
         'nom', 'nom_scene', 'categorie', 'numero_scene', 'photo', 'biographie', 'nombre_votes', 'note_jury',
     ];
 
@@ -79,7 +79,7 @@ class Candidats extends Model
         $photo = ltrim($photo, '/');
         $photo = preg_replace('#^storage/#', '', $photo);
 
-        return Storage::disk('public')->url($photo);
+        return OptimiseurImage::urlStockage($photo, 'candidat');
     }
 
     public function getIncrementeVotes(int $quantite): void
