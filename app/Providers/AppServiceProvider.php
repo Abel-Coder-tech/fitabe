@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Candidats;
+use App\Models\Contact;
 use App\Policies\CandidatPolicy;
 use App\Support\Parametre;
 use Carbon\Carbon;
@@ -15,7 +16,9 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Chargé explicitement pour qu'un déploiement par simple `git pull`
+        // fonctionne même sans relancer `composer dump-autoload`.
+        require_once app_path('Support/helpers.php');
     }
 
     public function boot(): void
@@ -30,7 +33,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Nombre de messages non lus (1 seule requête pour toutes les pages admin)
         View::composer('layouts.admin', function ($view) {
-            $view->with('nonLuCount', \App\Models\Contact::nonLu()->count());
+            $view->with('nonLuCount', Contact::nonLu()->count());
         });
 
         View::share('site', [
