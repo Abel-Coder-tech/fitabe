@@ -1,88 +1,142 @@
 # SITE OFFICIEL FITABE.COM
 
-# FITAB 2027 : Proposition simple pour le site
+# FITAB 2027 : Proposition pour le site
 
-## Ce que nous allons faire, combien ça coûte, et quand
+## Réponse aux deux documents du Comité du 14 décembre 2026
 
 | | |
 |---|---|
 | **Émetteur** | NOCTAM Communication |
 | **Destinataire** | Comité d'Organisation du FITAB, à l'attention de M. SOBUR Babatundé EYISSE |
 | **Date** | 15 décembre 2026 |
-| **Objet** | Remettre le site à jour, ajouter les nouveaux services, donner les prix et le calendrier |
+| **Objet** | Corrections du site actuel, nouveaux modules, faisabilité, délais, prix, hébergement et formation |
 
 ---
 
 ## 1. LE BUT EN UNE PHRASE
 
-Le site doit montrer ce que le FITAB a déjà fait, avec les chiffres exacts des rapports, et permettre aux artistes de candidater pour 2027. Rien de ce qui est publié ne doit disparaître.
+Le site doit montrer ce que le FITAB a déjà fait avec les chiffres exacts des rapports, permettre aux artistes de candidater pour 2027, et ne jamais effacer ce qui a été publié.
 
 ---
 
-## 2. LES MODULES, EXPLIQUÉS SIMPLEMENT
+## 2. LES CORRECTIONS DU SITE ACTUEL
 
-Chaque ligne dit ce que le module apporte, sans jargon.
+Toutes les demandes du premier document sont reprises ici. Les références gardées entre parenthèses permettent de les retrouver dans le document du Comité.
 
-| Module | Ce que ça permet, en une phrase | Prix en FCFA |
-|---|---|---|
-| Mise à jour de l'accueil | Les chiffres d'avant-festival sont remplacés par ceux du bilan 2026, et les boutons changent au bon moment (candidatures le 11 janvier). | 120 000 |
-| M9 : Candidater en ligne | Un formulaire sur le site permet aux artistes de s'inscrire du 11 janvier au 30 avril 2027, avec un e-mail de confirmation et un tableau de suivi pour le Comité. | 480 000 |
-| M2 : Les éditions | Une page par année retient tout ce qui s'est passé : dates, photos, jurys, résultats et rapport à télécharger. | 360 000 |
-| M3 : Les talents | Chaque artiste garde sa fiche avec son parcours et ses prix, même après la fin du festival. | 300 000 |
-| M4 : La médiathèque | Les photos et les vidéos sont rangées par année et par étape, avec le nom du photographe et la date. | 180 000 |
-| M5 : Actualités et blog | Le Comité écrit un article, ajoute une photo, publie, puis copie le lien pour le partager sur les réseaux. | 180 000 |
-| M1 : Le FITAB | Une page raconte l'histoire du festival depuis 2023 et présente les deux copromoteurs et le Comité. | 120 000 |
-| M8 : Les partenaires | Les logos des partenaires sont classés par année, et une page explique comment en devenir un. | 120 000 |
-| M10 : Espace presse | Les journalistes trouvent les communiqués, les photos et le contact presse sans appeler le Comité. | 120 000 |
-| M11 : Les rapports | Les rapports officiels de chaque année sont à télécharger sur le site. | 90 000 |
-| M12 : L'anglais | Le site est aussi en anglais pour les partenaires à l'étranger (la traduction est à fournir par le Comité). | 180 000 |
-| M13 : Les nouvelles | Les visiteurs peuvent recevoir les nouvelles du FITAB par e-mail et suivre la chaîne WhatsApp. | 30 000 |
-| M6 : L'héritage | Une page garde les photos et les documents de la Troupe TOWAKONOU et de MISTER OKÉKÉ. | 180 000 |
-| M7 : Porto-Novo | Une page présente la ville, ses lieux culturels et ceux des 14 communes, avec une carte. | 240 000 |
-| Administration | Le Comité ajoute et corrige lui-même les pages, les articles et les candidatures avec des comptes nomatifs. | 180 000 |
-| Formation | Deux sessions de 2 heures pour deux membres du Comité, avec un petit guide écrit. | Offert |
-| Maintenance annuelle | Surveillance du site, sauvegardes et mises à jour pendant l'année. | 240 000 par an |
-
-**Total des modules et de l'administration : 2 880 000 FCFA.** La maintenance est de 240 000 FCFA par an. L'hébergement o2switch reste à la charge du Comité. Les montants sont une proposition de partenaire, à réduire ou à garder selon ta décision.
+| Réf. | Demande du Comité | Solution proposée | Faisabilité | Phase |
+|---|---|---|---|---|
+| A1 | Remplacer le badge « FITAB 2026 » par « FITAB 2027, 5e édition » | Le libellé est changé depuis l'administration, sans toucher au code du site | Possible | 1a |
+| A2 | Garder le titre et le sous-titre tels quels | Aucune modification | Possible | Sans objet |
+| A3 | Écrire « Candidatures dès le 11 janvier 2027 », puis « Candidater à la 5e édition » après cette date | Le texte change tout seul à la date indiquée dans l'administration, avec un lien vers le formulaire | Possible | 1a |
+| A4 | Remplacer « Offrir une ovation » par « Revivre l'édition 2026 » | Nouveau bouton vers la page de l'édition 2026 ; l'ovation reste accessible dans le menu | Possible | 1a |
+| A5 | Afficher « 115 candidats en 2026 » | Le chiffre est saisi dans l'administration avec sa source | Possible | 1a |
+| A6 | Afficher « plus de 7 500 spectateurs en 2026 » | Le chiffre d'annonce est remplacé par le chiffre du bilan | Possible | 1a |
+| A7 | Garder les 6 catégories | Aucune modification | Possible | Sans objet |
+| A8 | Afficher « 3 300 000 FCFA de prix remis en 2026 » | Le chiffre est saisi dans l'administration | Possible | 1a |
+| A9 | Ajouter « 11 lauréats » et « 17 talents accompagnés 12 mois » | Le bloc de chiffres passe à 6 valeurs, modifiables dans l'administration | Possible | 1a |
+| A10 | Mettre une photo ou une courte vidéo sans son de la Grande Finale en fond d'accueil | Une photo légère est recommandée ; si c'est une vidéo, elle est compressée et s'arrête sur les téléphones lents. Fichier à fournir par le Comité | Possible avec adaptation | 1a et 1b |
+| A11 | Mettre à jour le texte de présentation (4 éditions, bilan 2026, 14 communes en 2027) | Le texte est fourni par le Comité et saisi dans l'administration | Possible | 1a |
+| Menu 1 | Ajouter une entrée « Candidater » visible tout de suite | Page d'attente jusqu'au 11 janvier, puis lien vers le formulaire | Possible | 1a |
+| Menu 2 | Réorganiser le menu complet : Le FITAB, Éditions, Talents, Médiathèque, Actualités, Héritage, Partenaires, Candidater, Contact | Les nouvelles rubriques apparaissent au fur et à mesure qu'elles sont prêtes | Possible | 1b et 2 |
+| MD1 | Ranger les médias 2023-2025 dans un seul espace, puis un espace par édition à partir de 2026 | Chaque photo et vidéo est rattachée à son année ; le classement est fourni par le Comité | Possible | 1b |
+| MD2 | Ranger les médias 2026 par étape : présélections, formation, demi-finales, Grande Finale, cérémonies | Une étape est choisie pour chaque média, avec des filtres pour retrouver les photos | Possible | 1b |
+| MD3 | Intégrer les playlists YouTube de la chaîne officielle | Les liens des playlists sont fournis par le Comité et placés dans la bonne édition | Possible | 1b |
+| MD4 | Afficher une légende courte, la date et le nom du photographe sous chaque photo | Ces trois champs sont ajoutés au formulaire d'administration | Possible | 1b |
+| O1 | Garder la page Ovation, renommer le bouton et le retirer de l'accueil | Le bouton devient « Offrir une ovation à un talent » et l'accès passe dans le menu | Possible | 1a |
+| O2 | Ajouter un texte qui explique ce qu'est une ovation | Le texte est fourni par le Comité et affiché en haut de la page | Possible | 1a |
+| O3 | Relier la page Ovation aux fiches des talents | Un lien est ajouté sur chaque fiche après la création des fiches talents | Possible avec adaptation | 2 |
+| C1 | Afficher l'e-mail fitabe26@gmail.com | L'adresse est affichée et utilisée comme destinataire du formulaire | Possible | 1a |
+| C2 | Indiquer le siège à Agbokou, Maison Okéké, Porto-Novo | Le texte est corrigé dans le pied de page et sur la page Contact | Possible | 1a |
+| C3 | Corriger l'orthographe des catégories | « Théâtre, Danse, Musique, Percussions, Arts visuels, Stylisme-Modélisme » | Possible | 1a |
+| C4 | Mettre l'année du copyright à jour automatiquement | Déjà en place, une vérification est faite | Déjà fait | Sans objet |
+| C5 | Vérifier les liens vers les réseaux officiels | Les liens exacts sont fournis par le Comité et contrôlés un par un | Possible | 1a |
+| C6 | Ajouter un formulaire de contact avec nom, e-mail, objet et message | Le formulaire existe déjà ; il est vérifié et envoie vers fitabe26@gmail.com | Déjà fait | 1a |
+| L1 | Publier le règlement 2027 et garder celui de 2026 | Les deux PDF sont fournis par le Comité et mis en ligne | Possible | 1a |
+| L2 | Compléter les mentions légales (RCCM, IFU, directeur, hébergeur, crédits photo) | Les informations sont fournies par le Comité et insérées dans la page | Possible | 1a |
+| L3 | Préciser l'usage des données des candidats, le droit à l'image et la règle pour les mineurs | Le texte est rédigé à partir des éléments du Comité, avec relecture juridique conseillée | Possible | 1a |
+| L4 | Adapter les conditions générales aux candidatures et aux ovations | La page est relue et corrigée | Possible | 1a |
+| T1 | Rendre le site plus rapide sur téléphone | Les images sont déjà converties en WebP et chargées progressivement ; la vérification finale reste à faire en production | En cours | 1a |
+| T2 | Préparer une image et une description pour les partages WhatsApp et Facebook | Chaque page reçoit son aperçu et sa description ; vérification sur les nouvelles pages | Possible | 1b |
+| T3 | Donner un titre et une description à chaque page, et s'inscrire à Google Search Console | Les champs sont remplis depuis l'administration ; le Comité fournit l'accès Google | Possible | 1b |
+| T4 | Donner au Comité des statistiques de visite | Un tableau de lecture simple montre les pages vues et la provenance des visiteurs | Possible avec adaptation | 2 |
 
 ---
 
-## 3. LE NOUVEAU MODULE ARTICLE (BLOG)
+## 3. LES NOUVEAUX MODULES
 
-Le Comité pourra écrire et publier un article depuis son tableau de bord, sans passer par le développeur.
+Chaque module est expliqué en une phrase simple, avec la solution proposée, la faisabilité, le délai et le prix. Les prix sont une proposition de partenaire, à garder ou à réduire selon ta décision.
 
-Par exemple : une délégation va voir le président de l'Assemblée. En retour, le président publie un communiqué. Le Comité saisit le texte sur le site, ajoute la photo, clique sur « Publier », copie le lien et le partage sur Facebook et WhatsApp. Le lien ouvre l'article sur fitabe.com : tout le monde peut lire le communiqué et voir la photo au même endroit.
+| Module | Solution proposée en une phrase | Faisabilité | Délai | Prix en FCFA |
+|---|---|---|---|---|
+| M1 : Le FITAB | Une page raconte l'histoire du festival depuis 2023 et présente les copromoteurs et le Comité | Possible | Phase 2, 31 mars | 120 000 |
+| M2 : Les éditions | Une page par année garde les dates, les photos, les jurys, les résultats et le rapport à télécharger | Possible | Phase 1, 31 janvier | 360 000 |
+| M3 : Les talents | Chaque artiste garde sa fiche avec son parcours, sa catégorie et ses prix, même après le festival | Possible avec adaptation | Phase 1, 31 janvier | 300 000 |
+| M4 : La médiathèque | Les photos et les vidéos sont rangées par année, par étape et par artiste, avec la légende et le crédit | Possible | Phase 1, 31 janvier | 180 000 |
+| M5 : Actualités et blog | Le Comité écrit un article avec une photo, publie, copie le lien et le partage sur les réseaux | Possible | Phase 1, 31 janvier | 180 000 |
+| M6 : L'héritage | Une page garde les photos, les affiches et les documents de la Troupe TOWAKONOU et de MISTER OKÉKÉ | Possible avec adaptation | Phase 3, juillet 2027 | 180 000 |
+| M7 : Porto-Novo | Une page présente la ville, ses lieux culturels et ceux des 14 communes, avec une carte | Possible avec adaptation | Phase 3, juillet 2027 | 240 000 |
+| M8 : Les partenaires | Les logos sont classés par année et une page explique comment devenir partenaire | Possible | Phase 2, 31 mars | 120 000 |
+| M9 : Candidater en ligne | Un formulaire inscrit les artistes du 11 janvier au 30 avril 2027, avec e-mail de confirmation et suivi pour le Comité | Possible | Phase 1, 11 janvier | 480 000 |
+| M10 : Espace presse | Les journalistes trouvent les communiqués, les photos et le contact sans appeler le Comité | Possible | Phase 2, 31 mars | 120 000 |
+| M11 : Les rapports | Les rapports officiels de chaque année sont à télécharger sur le site | Possible | Phase 2, 31 mars | 90 000 |
+| M12 : L'anglais | Les pages principales existent aussi en anglais ; la traduction doit être fournie par le Comité | Possible avec adaptation | Phase 2, 31 mars | 180 000 |
+| M13 : Les nouvelles | Les visiteurs reçoivent les nouvelles du FITAB par e-mail et ont le lien WhatsApp | Possible | Phase 2, 31 mars | 30 000 |
 
-Ce module comprend : le texte avec photo, la date, la catégorie, le bouton de copie du lien, les boutons de partage et les archives des articles anciens. Aucun article ne se supprime : il reste disponible avec son ancienne date.
+**Total des modules : 2 700 000 FCFA.**
+
+### Notre ajout : le blog d'article
+
+Le module M5 est étendu pour répondre à votre demande. Exemple : une délégation va voir le président de l'Assemblée, qui publie un communiqué. Le Comité écrit le texte sur le site, ajoute la photo, clique sur « Publier », copie le lien et le partage sur Facebook et WhatsApp. Le lien ouvre l'article sur fitabe.com, où tout le monde peut lire le communiqué et voir la photo. Les articles anciens ne se suppriment jamais et restent consultables avec leur date d'origine.
 
 ---
 
-## 4. CE QUE LE COMITÉ DOIT NOUS DONNER
+## 4. L'ESPACE ADMINISTRATEUR
 
-- ☐ Les chiffres officiels de 2026, avec leur source.
+Ce module est présenté à part car il sert à faire vivre tous les autres. Il est indispensable dès la Phase 1.
+
+| Besoin du Comité | Solution proposée | Faisabilité | Délai | Coût en FCFA |
+|---|---|---|---|---|
+| Comptes nominatifs avec des droits différents | Un compte « rédacteur » pour écrire, un compte « administrateur » pour valider et clôturer une édition | Possible | Phase 1 | 180 000 |
+| Saisie simple sans informatique | Des formulaires avec des champs datés, des listes déroulantes et une bibliothèque de photos pour ajouter une édition, un talent, un média, un article, un partenaire ou une candidature | Possible | Phase 1 | Inclus |
+| Rien ne se supprime | Les contenus changent de statut : une édition terminée passe en lecture seule, un ancien article reste en archive | Possible | Phase 1 | Inclus |
+| Sauvegardes | Sauvegarde de la base tous les jours et des fichiers chaque semaine, avec une copie hors du serveur et un test de restauration tous les trimestres | Possible | Phase 1 | Inclus |
+| Statistiques pour le Comité | Un accès en lecture seule montre les pages vues et la provenance des visiteurs | Possible avec adaptation | Phase 2 | Inclus |
+| Formation | Deux sessions de 2 heures pour deux membres du Comité, avec un guide écrit remis à la fin | Possible | Phase 1 | Offert |
+
+**Coût de l'espace administrateur : 180 000 FCFA.** Formation offerte.
+
+**Ensemble modules et administration : 2 880 000 FCFA.** Maintenance annuelle : 240 000 FCFA par an. Hébergement o2switch : à confirmer avec le Comité.
+
+---
+
+## 5. CE QUE LE COMITÉ DOIT NOUS DONNER
+
+- ☐ Les chiffres officiels de 2026 avec leur source.
 - ☐ Les textes à mettre sur l'accueil et la page Ovation.
 - ☐ Les photos rangées par année et par étape.
 - ☐ La liste des artistes de 2026 avec leurs photos.
-- ☐ Le règlement de 2027 et celui de 2026 en PDF.
-- ☐ Les liens exacts des comptes Facebook, Instagram, TikTok, YouTube et WhatsApp.
+- ☐ Le règlement 2027 et celui de 2026 en PDF.
+- ☐ Les liens exacts des comptes Facebook, Instagram, TikTok, YouTube et WhatsApp, ainsi que les playlists YouTube.
 - ☐ La traduction anglaise des pages principales.
 - ☐ Le nom de deux personnes à former et d'une personne qui valide les contenus.
 
 ---
 
-## 5. LE CALENDRIER
+## 6. LE CALENDRIER
 
 | Date | Ce qui sera prêt |
 |---|---|
-| 22 décembre 2026 | On reçoit les documents du Comité et on commence. |
-| 11 janvier 2027 | Le formulaire de candidature est en ligne et l'accueil est à jour. |
-| 31 janvier 2027 | Les pages des éditions, des talents, des photos et des actualités sont prêtes. |
-| 31 mars 2027 | Le reste est en ligne : Le FITAB, partenaires, presse, rapports, anglais, nouvelles. |
-| Juillet 2027 | Les pages sur l'héritage et Porto-Novo sont prêtes. |
+| 22 décembre 2026 | Réception des documents et début des travaux |
+| 11 janvier 2027 | Candidatures en ligne et accueil mis à jour |
+| 31 janvier 2027 | Éditions, talents, médiathèque, actualités et blog |
+| 31 mars 2027 | Le FITAB, partenaires, presse, rapports, anglais et nouvelles |
+| Juillet 2027 | Héritage et Porto-Novo |
+
+Le calendrier tient si les documents arrivent aux dates indiquées. Sans contenu, les pages peuvent être prêtes mais rester vides.
 
 ---
 
-## 6. CE QUE NOUS GARANTISSONS
+## 7. CE QUE NOUS GARANTISSONS
 
 - ☐ Les chiffres du site sont les mêmes que ceux des rapports officiels.
 - ☐ Rien n'est effacé : une page ancienne reste consultable avec son lien.
@@ -91,9 +145,9 @@ Ce module comprend : le texte avec photo, la date, la catégorie, le bouton de c
 
 ---
 
-## 7. LA SUITE
+## 8. LA SUITE
 
-Dis-nous si tu gardes les prix proposés ou si tu veux les réduire. Ensuite on fixe une réunion de trente minutes pour confirmer les dates et recevoir les documents.
+Dis-nous si tu gardes les prix proposés ou si tu veux les réduire. Ensuite nous fixons une réunion de trente minutes pour confirmer les dates et recevoir les documents.
 
 **Pour NOCTAM Communication**
 
