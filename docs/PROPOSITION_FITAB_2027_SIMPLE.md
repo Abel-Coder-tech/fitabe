@@ -136,8 +136,12 @@ Ce module est présenté à part car il sert à faire vivre tous les autres. Il 
 | Date | Ce qui sera prêt |
 |---|---|
 | 22 décembre 2026 | Réception des documents et début des travaux |
-| 11 janvier 2027 | Candidatures en ligne et accueil mis à jour |
-| 31 janvier 2027 | Tout le reste : éditions, talents, médiathèque, actualités, blog, Le FITAB, partenaires, presse, rapports, anglais, nouvelles, héritage et Porto-Novo |
+| 11 janvier 2027 | Candidatures en ligne (M9) et entrée « Candidater » visible |
+| 11 janvier 2027 | Corrections urgentes : A1, A3, A4, A5, A6, A8, MD1, C1, C3, L1 |
+| 31 janvier 2027 | Corrections restantes : A9, A10, A11, MD2, MD3, MD4, O1, O2, O3, C2, C4, C5, C6, L2, L3, L4, T1, T2, T3, T4 |
+| 31 janvier 2027 | Modules Phase 1 : éditions 2026 et origines 2023-2025 (M2), talents (M3), médiathèque (M4), actualités et blog (M5), suivi et export des candidatures (M9) |
+| 31 janvier 2027 | Autres modules : Le FITAB (M1), partenaires (M8), presse (M10), rapports (M11), anglais (M12), nouvelles (M13), héritage (M6), Porto-Novo (M7) |
+| 31 janvier 2027 | Espace administrateur : comptes nominatifs, saisie simple, sauvegardes et formation des deux membres du Comité |
 
 Le calendrier tient si les documents arrivent aux dates indiquées. Sans contenu, les pages peuvent être prêtes mais rester vides.
 
