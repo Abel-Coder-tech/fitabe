@@ -64,25 +64,36 @@ Toutes les demandes du premier document sont reprises ici. Les références gard
 
 ## 3. LES NOUVEAUX MODULES
 
-Chaque module est expliqué en une phrase simple, avec la solution proposée, la faisabilité, le délai et le prix. Les prix sont une proposition de partenaire, à garder ou à réduire selon ta décision.
+Chaque module est expliqué en une phrase simple, avec la solution proposée, la faisabilité, le délai et le groupe de prix auquel il appartient. Les prix sont donnés par groupe plus loin dans le document, à garder ou à réduire selon ta décision.
 
-| Module | Solution proposée en une phrase | Faisabilité | Délai | Prix en FCFA |
+| Module | Solution proposée en une phrase | Faisabilité | Délai | Groupe |
 |---|---|---|---|---|
-| M1 : Le FITAB | Une page raconte l'histoire du festival depuis 2023 et présente les copromoteurs et le Comité | Possible | Phase 2, 31 mars | 120 000 |
-| M2 : Les éditions | Une page par année garde les dates, les photos, les jurys, les résultats et le rapport à télécharger | Possible | Phase 1, 31 janvier | 360 000 |
-| M3 : Les talents | Chaque artiste garde sa fiche avec son parcours, sa catégorie et ses prix, même après le festival | Possible avec adaptation | Phase 1, 31 janvier | 300 000 |
-| M4 : La médiathèque | Les photos et les vidéos sont rangées par année, par étape et par artiste, avec la légende et le crédit | Possible | Phase 1, 31 janvier | 180 000 |
-| M5 : Actualités et blog | Le Comité écrit un article avec une photo, publie, copie le lien et le partage sur les réseaux | Possible | Phase 1, 31 janvier | 180 000 |
-| M6 : L'héritage | Une page garde les photos, les affiches et les documents de la Troupe TOWAKONOU et de MISTER OKÉKÉ | Possible avec adaptation | Phase 3, juillet 2027 | 180 000 |
-| M7 : Porto-Novo | Une page présente la ville, ses lieux culturels et ceux des 14 communes, avec une carte | Possible avec adaptation | Phase 3, juillet 2027 | 240 000 |
-| M8 : Les partenaires | Les logos sont classés par année et une page explique comment devenir partenaire | Possible | Phase 2, 31 mars | 120 000 |
-| M9 : Candidater en ligne | Un formulaire inscrit les artistes du 11 janvier au 30 avril 2027, avec e-mail de confirmation et suivi pour le Comité | Possible | Phase 1, 11 janvier | 480 000 |
-| M10 : Espace presse | Les journalistes trouvent les communiqués, les photos et le contact sans appeler le Comité | Possible | Phase 2, 31 mars | 120 000 |
-| M11 : Les rapports | Les rapports officiels de chaque année sont à télécharger sur le site | Possible | Phase 2, 31 mars | 90 000 |
-| M12 : L'anglais | Les pages principales existent aussi en anglais ; la traduction doit être fournie par le Comité | Possible avec adaptation | Phase 2, 31 mars | 180 000 |
-| M13 : Les nouvelles | Les visiteurs reçoivent les nouvelles du FITAB par e-mail et ont le lien WhatsApp | Possible | Phase 2, 31 mars | 30 000 |
+| M1 : Le FITAB | Une page raconte l'histoire du festival depuis 2023 et présente les copromoteurs et le Comité | Possible | Phase 2, 31 mars | Phase 2 |
+| M2 : Les éditions | Une page par année garde les dates, les photos, les jurys, les résultats et le rapport à télécharger | Possible | Phase 1, 31 janvier | Phase 1 |
+| M3 : Les talents | Chaque artiste garde sa fiche avec son parcours, sa catégorie et ses prix, même après le festival | Possible avec adaptation | Phase 1, 31 janvier | Phase 1 |
+| M4 : La médiathèque | Les photos et les vidéos sont rangées par année, par étape et par artiste, avec la légende et le crédit | Possible | Phase 1, 31 janvier | Phase 1 |
+| M5 : Actualités et blog | Le Comité écrit un article avec une photo, publie, copie le lien et le partage sur les réseaux | Possible | Phase 1, 31 janvier | Phase 1 |
+| M6 : L'héritage | Une page garde les photos, les affiches et les documents de la Troupe TOWAKONOU et de MISTER OKÉKÉ | Possible avec adaptation | Phase 3, juillet 2027 | Phase 3 |
+| M7 : Porto-Novo | Une page présente la ville, ses lieux culturels et ceux des 14 communes, avec une carte | Possible avec adaptation | Phase 3, juillet 2027 | Phase 3 |
+| M8 : Les partenaires | Les logos sont classés par année et une page explique comment devenir partenaire | Possible | Phase 2, 31 mars | Phase 2 |
+| M9 : Candidater en ligne | Un formulaire inscrit les artistes du 11 janvier au 30 avril 2027, avec e-mail de confirmation et suivi pour le Comité | Possible | Phase 1, 11 janvier | Phase 1 |
+| M10 : Espace presse | Les journalistes trouvent les communiqués, les photos et le contact sans appeler le Comité | Possible | Phase 2, 31 mars | Phase 2 |
+| M11 : Les rapports | Les rapports officiels de chaque année sont à télécharger sur le site | Possible | Phase 2, 31 mars | Phase 2 |
+| M12 : L'anglais | Les pages principales existent aussi en anglais ; la traduction doit être fournie par le Comité | Possible avec adaptation | Phase 2, 31 mars | Phase 2 |
+| M13 : Les nouvelles | Les visiteurs reçoivent les nouvelles du FITAB par e-mail et ont le lien WhatsApp | Possible | Phase 2, 31 mars | Phase 2 |
 
-**Total des modules : 2 700 000 FCFA.**
+### Les prix par groupe de modules
+
+Les modules sont regroupés par période de livraison. Le prix est donné pour le groupe complet, pas pour chaque ligne du tableau.
+
+| Groupe | Ce qui est inclus | Prix en FCFA |
+|---|---|---|
+| Remise à jour du site existant | Corrections A1 à A11, menu, page Ovation, contact, pages légales et vitesse | 120 000 |
+| Phase 1 : modules urgents | Candidatures, éditions, talents, médiathèque, actualités et blog | 1 500 000 |
+| Phase 2 : ouverture | Le FITAB, partenaires, espace presse, rapports, anglais et nouvelles | 660 000 |
+| Phase 3 : héritage | Troupe TOWAKONOU, MISTER OKÉKÉ et Porto-Novo | 420 000 |
+| **Total des modules et de la remise à jour** | | **2 700 000** |
+
 
 ### Notre ajout : le blog d'article
 
